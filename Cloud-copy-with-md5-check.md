@@ -46,5 +46,5 @@ Cryptomator_1und1\d\7G\HWCL...GYXA====
 ```
 ```powershell
 Select-String "Broken" .\cryptomator.log | %{$_ -replace ".*\\\\sd2dav","\\\\sd2dav"} > C:\Users\daniel\tmp\broken.files
-type C:\Users\daniel\tmp\test.sed | ForEach { Remove-Item $_ }
+Get-Content C:\Users\daniel\tmp\test.sed | ForEach { Remove-Item $_ }
 ```
