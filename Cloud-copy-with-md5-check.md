@@ -31,3 +31,20 @@ i=1; while read line; do echo "$line ($i von 601)"; md5sum "$line" >> Fotos_2000
 sort Fotos_2000-2005.retry.md5.unsorted > Fotos_2000-2005.retry.md5
 comm -3 Fotos_2000-2005.retry.md5 /cygdrive/z/Fotos_2000-2005.retry.md5 | sed "s/.*Fotos_2000-2005/Fotos_2000-2005/g" > Fotos_2000-2005.retry.2
 ```
+
+## Where is the Cryptomator logfile? Fix broken directory file
+* The problem is a corrupt file system within the Cryptomator files. You get an "I/O error" or "Permission denied". You must delete the files on the WebDAV layer. Just do an access on all files within the Cryptomator filesystem and check the log for errors "Broken directory file" ...
+```
+    Windows: %appdata%/Cryptomator/cryptomator.log
+    OS X: ~/Library/Logs/Cryptomator/cryptomator.log
+    Linux: ~/.Cryptomator/cryptomator.log
+```
+```
+cryptomator.log:23:17:49:15.794 [Server thread 005] WARN  o.c.cryptofs.CryptoDirectoryStream - Broken directory file \\
+sd2dav.1und1.de@SSL\DavWWWRoot\Cryptomator_1und1\d\7G\HWCLTUFC...GYXA====. Exception: Failed to load contents of directory file at path \\sd2dav.1und1.de@SSL\DavWWWRoot\
+Cryptomator_1und1\d\7G\HWCL...GYXA====
+```
+```powershell
+Select-String "Broken" .\cryptomator.log | %{$_ -replace ".*\\\\sd2dav","\\\\sd2dav"} > C:\Users\daniel\tmp\broken.files
+type C:\Users\daniel\tmp\test.sed | ForEach { Remove-Item $_ }
+```
