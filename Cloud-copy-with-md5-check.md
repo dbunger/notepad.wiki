@@ -4,27 +4,27 @@ find ./Fotos_2000-2005 -type d > directories.all
 while read line; do echo $line; mkdir -pv /cygdrive/z/"$line"; done < directories.all
 ```
 ## Fetch all files as todo
-```
+```bash
 find ./Fotos_2000-2005 -type f | sort > files.all
 ```
 ## Start first round
-```
+```bash
 i=1; while read line; do echo "$line ($i von 601)"; cp -uvf "$line" /cygdrive/z/"$line" && echo $line >> Fotos_2000-2005.copied; i=$((i+1)); done < files.all
 ```
 
 ## First check 
 (in target folder)
-```
+```bash
 i=1; while read line; do echo "$line ($i von 601)"; md5sum "$line" >> Fotos_2000-2005_unsorted.md5 && echo $line >> Fotos_2000-2005.md5.processed; i=$((i+1)); done < /cygdrive/x/Transfer_Fotos_1u1/files.all
 sort Fotos_2000-2005_unsorted.md5 > Fotos_2000-2005.md5
 ```
 Do the same in the source folder ... and then compare
-```
+```bash
 comm -3 Fotos_2000-2005.md5 /cygdrive/z/Fotos_2000-2005.md5 | sed "s/.*Fotos_2000-2005/Fotos_2000-2005/g" > Fotos_2000-2005.retry
 ```
 ... solange bis (wc -l == 0)
 first delete any partial copied files
-```
+```bash
 i=1; while read line; do echo "$line ($i von 35)"; rm -vf "$line"; i=$((i+1)); done < /cygdrive/x/Transfer_Fotos_1u1/Fotos_2000-2005.retry
 i=1; while read line; do echo "$line ($i von 601)"; cp -uvf "$line" /cygdrive/z/"$line" && echo $line >> Fotos_2000-2005.retry.copied; i=$((i+1)); done < Fotos_2000-2005.retry
 i=1; while read line; do echo "$line ($i von 601)"; md5sum "$line" >> Fotos_2000-2005.retry.md5.unsorted && echo $line >> Fotos_2000-2005.retry.md5.processed; i=$((i+1)); done < /cygdrive/x/Transfer_Fotos_1u1/Fotos_2000-2005.retry
