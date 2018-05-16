@@ -6,7 +6,7 @@ while read line; do echo $line; done < C:\Users\daniel\tmp\test.sed
 ```
  => 
 ```powershell
-type C:\Users\daniel\tmp\test.sed | ForEach { $_ }
+Get-Content C:\Users\daniel\tmp\test.sed | ForEach { $_ }
 ```
 
 Grep+Sed
@@ -79,7 +79,7 @@ head -10
 ```
  => 
 ```powershell
-gc -TotalCount 10 log.txt
+Get-Content -TotalCount 10 log.txt
  => Get-Content log.txt | select -first 10
  => Get-Content -Tail 1 .\out.txt
 ```
@@ -90,7 +90,7 @@ sort out.txt
 ```
  => 
 ```powershell
-cat out.txt | Sort-Object
+Get-Content out.txt | Sort-Object
  => -Descending, -Unique
 ```
  
@@ -109,6 +109,7 @@ wc -l
  => 
 ```powershell
 gc out.txt | measure
+ => Get-Content out.txt | Measure-Object
  => cat out.txt, type out.txt
 ```
  
