@@ -33,6 +33,7 @@ comm -3 Fotos_2000-2005.retry.md5 /cygdrive/z/Fotos_2000-2005.retry.md5 | sed "s
 ```
 
 ## Where is the Cryptomator logfile? Fix broken directory file
+* https://community.cryptomator.org/t/where-is-the-log-file-located/24
 * The problem is a corrupt file system within the Cryptomator files. You get an "I/O error" or "Permission denied". You must delete the files on the WebDAV layer. Just do an access on all files within the Cryptomator filesystem and check the log for errors "Broken directory file" ...
 ```
     Windows: %appdata%/Cryptomator/cryptomator.log
@@ -47,4 +48,13 @@ Cryptomator_1und1\d\7G\HWCL...GYXA====
 ```powershell
 Select-String "Broken" .\cryptomator.log | %{$_ -replace ".*\\\\sd2dav","\\\\sd2dav"} > C:\Users\daniel\tmp\broken.files
 Get-Content C:\Users\daniel\tmp\test.sed | ForEach { Remove-Item $_ }
+```
+
+## Do the same with Boxcryptor
+* https://www.boxcryptor.com/de/help/faq-and-troubleshooting/windows/#how-to-create-a-debug-log
+```
+Win+R && bc.cmd
+debug
+=> log file on the desktop
+debug --set-debug-mode=FALSE
 ```
