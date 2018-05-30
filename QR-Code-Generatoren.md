@@ -3,3 +3,9 @@ Offline
 
 Online
 * [QR Code Generator](https://www.the-qrcode-generator.com/)
+
+Reader
+* [QR Scanner for Android](https://secuso.org/pfa)
+** (https://www.secuso.informatik.tu-darmstadt.de/en/secuso/research/results/privacy-friendly-apps/qr-code-scanner/)
+** Also in the F-Droid store ... [https://f-droid.org/packages/com.secuso.privacyFriendlyCodeScanner/]
+* iOS: Bereits eingebaut => Einfach mit der Kamera drauf zeigen und es poppt auf.
