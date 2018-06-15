@@ -11,6 +11,6 @@
 * [How to: Use PGP for macOS](https://ssd.eff.org/en/module/how-use-pgp-mac-os-x)
 * [How to: Use PGP for Windows](https://ssd.eff.org/en/module/how-use-pgp-windows)
 * How to import my .crt file to your iOS/iPhone?:
-** Click on the link for the S/MIME certificate above.
-** Your iPhone should ask you about "Install this certificate".
+    * Click on the link for the S/MIME certificate above.
+    * Your iPhone should ask you about "Install this certificate".
 ** Then you must enable S/MIME on your iPhone email account. It's under settings => advanced => S/MIME.
