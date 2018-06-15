@@ -13,4 +13,4 @@
 * How to import my .crt file to your iOS/iPhone?:
     * Click on the link for the S/MIME certificate above.
     * Your iPhone should ask you about "Install this certificate".
-** Then you must enable S/MIME on your iPhone email account. It's under settings => advanced => S/MIME.
+    * Then you must enable S/MIME on your iPhone email account. It's under settings => advanced => S/MIME.
