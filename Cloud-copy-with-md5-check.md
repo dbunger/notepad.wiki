@@ -1,3 +1,45 @@
+## Fix broken Cryptomator files
+* [Cryptomator Sanitizer](https://github.com/cryptomator/sanitizer)
+    java -jar sanitizer-0.15.jar check -vault vaultPath
+
+## With Powershell
+First fetch files <=20mb, >20mb (try later), all and all directories
+```powershell
+Get-ChildItem -Path "Fotos_2011" -Recurse -File | where Length -le 20mb | Resolve-Path | %{$_ -replace ".*Fotos_2011","Fotos_2011"} | Sort-Object | Out-File Fotos_2011.files.upto20mb
+Get-ChildItem -Path "Fotos_2011" -Recurse -File | where Length -gt 20mb | Resolve-Path | %{$_ -replace ".*Fotos_2011","Fotos_2011"} | Sort-Object | Out-File Fotos_2011.files.bigger20mb
+Get-ChildItem -Path "Fotos_2011" -Recurse -File | Resolve-Path | %{$_ -replace ".*Fotos_2011","Fotos_2011"} | Sort-Object | Out-File Fotos_2011.files
+Get-ChildItem -Path "Fotos_2011" -Recurse -Directory | Resolve-Path | %{$_ -replace ".*Fotos_2011","Fotos_2011"} | Sort-Object | Out-File Fotos_2011.directories
+```
+wc -l 
+```powershell
+Get-Content Fotos_2011.directories | Measure-Object
+```
+Create directories first
+```powershell
+$i=1; Get-Content Fotos_2011.directories | ForEach-Object { Write-Output "$_ ($i von 69)" ; $i+=1 ; New-Item -Type Directory -WhatIf "X:\$_" }
+```
+Now copy and check sha256, log errors to file
+```powershell
+$i=1; Get-Content Fotos_2011.files.upto20mb | ForEach-Object { $date=Get-Date; Write-Output "$(date): $_ ($i von 7932)" ; $i+=1 ; $SOURCE_HASH=(Get-FileHash "Y:\$_").hash; Write-Output $SOURCE_HASH; Copy-Item "Y:\$_" "X:\$_" ; $TARGET_HASH=(Get-FileHash "X:\$_").hash; Write-Output $TARGET_HASH; if ( $SOURCE_HASH -ne $TARGET_HASH ) { Write-Output "$_" | Out-File -Append Fotos_2011.error } }
+```
+Same as above multi-line
+```powershell
+$i=1; Get-Content Fotos_2011.files.upto20mb | 
+ForEach-Object { 
+  Write-Output "$_ ($i von 7932)" ; 
+  $i+=1 ; 
+  $SOURCE_HASH=(Get-FileHash "Y:\$_").hash; 
+  Write-Output $SOURCE_HASH; 
+  Copy-Item "Y:\$_" "X:\$_" ; 
+  $TARGET_HASH=(Get-FileHash "X:\$_").hash; 
+  Write-Output $TARGET_HASH; 
+  if ( $SOURCE_HASH -ne $TARGET_HASH ) { 
+Write-Output "$_" | 
+Out-File -Append Fotos_2011.error 
+  } 
+}
+```
+
 ## Create directory structure
 ```bash
 find ./Fotos_2000-2005 -type d > directories.all
