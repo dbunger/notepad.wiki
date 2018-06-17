@@ -1,6 +1,9 @@
 ## Fix broken Cryptomator files
 * [Cryptomator Sanitizer](https://github.com/cryptomator/sanitizer)
-    java -jar sanitizer-0.15.jar check -vault vaultPath
+```powershell
+java -jar .\sanitizer-0.15.jar check -vault U:\Cryptomator_1und1\
+java -jar .\sanitizer-0.15.jar check -vault U:\Cryptomator_1und1\ -output Cryptomator_1und1_2018-06-17 -solve MissingEqualsSign,UppercasedFile,LowercasedFile,OrphanMFile,FileSizeOfZeroInHeader,FileSizeInHeader,NameNormalization
+```
 
 ## With Powershell
 First fetch files <=20mb, >20mb (try later), all and all directories
