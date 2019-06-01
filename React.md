@@ -5,4 +5,4 @@
 * [Emmet cheat-sheet](https://docs.emmet.io/cheat-sheet/)
 * [Atomic Cascading Style Sheet](https://www.smashingmagazine.com/2013/10/challenging-css-best-practices-atomic-approach/)
 * Use JSX to remove React boilerplate code.
-* Elements startibg with capital letter -> React component. Lowercase -> "normal" HTML element.
+* Elements starting with capital letter -> React component. Lowercase -> "normal" HTML element.
