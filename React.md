@@ -5,4 +5,7 @@
 * [Emmet cheat-sheet](https://docs.emmet.io/cheat-sheet/)
 * [Atomic Cascading Style Sheet](https://www.smashingmagazine.com/2013/10/challenging-css-best-practices-atomic-approach/)
 * Use JSX to remove React boilerplate code.
+* * Use Babel. On the fly JS include or in your production build.
 * Elements starting with capital letter -> React component. Lowercase -> "normal" HTML element.
+* [Tachyons CSS](http://tachyons.io/)
+* JS: const and let var
