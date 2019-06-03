@@ -1,0 +1,9 @@
+# Insekten
+* https://www.nabu-shop.de/catalogsearch/result/index/?cat=0&dir=asc&limit=72&order=price&q=bienenhotel
+* https://www.nabu-shop.de/bienenhotel-pinta.html
+* https://www.nabu-shop.de/bienenhotel-santiago.html
+* https://www.nabu-shop.de/bienenhotel-tortuga.html
+# Vögel
+* https://www.nabu-shop.de/catalogsearch/result/index/?cat=0&dir=asc&limit=72&order=price&q=nistkasten
+* https://www.nabu-shop.de/birken-nisthohle-32-mm.html
+* https://www.nabu-shop.de/birkenholz-nistkasten-halboffen.html
