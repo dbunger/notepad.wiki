@@ -1,0 +1,2 @@
+- https://pragprog.com/titles/bhh52e/source_code
+- Images with IE8, re-download after 30d, https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/
