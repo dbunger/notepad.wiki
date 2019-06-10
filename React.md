@@ -20,3 +20,5 @@
 
 - https://nightwatchjs.org/, WebDriver
 - The Way of the Web Tester, O'Reilly
+- https://jestjs.io/, "Unit tests for JS"
+- https://airbnb.io/enzyme/
