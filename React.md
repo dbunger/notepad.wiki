@@ -9,3 +9,9 @@
 * Elements starting with capital letter -> React component. Lowercase -> "normal" HTML element.
 * [Tachyons CSS](http://tachyons.io/)
 * JS: const and let var
+
+===
+
+- https://wpostats.com/
+- https://webpack.js.org/
+- https://github.com/facebook/create-react-app
