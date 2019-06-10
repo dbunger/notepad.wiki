@@ -15,3 +15,8 @@
 - https://wpostats.com/
 - https://webpack.js.org/
 - https://github.com/facebook/create-react-app
+
+===
+
+- https://nightwatchjs.org/, WebDriver
+- The Way of the Web Tester, O'Reilly
