@@ -22,3 +22,16 @@
 - The Way of the Web Tester, O'Reilly
 - https://jestjs.io/, "Unit tests for JS"
 - https://airbnb.io/enzyme/, "Don't build the full DOM for testing..."
+
+===
+
+- https://redux.js.org/
+- https://facebook.github.io/react-native/
+- https://github.com/zalmoxisus/redux-devtools-extension
+- https://immutable-js.github.io/immutable-js/
+
+===
+
+- https://www.styled-components.com/
+- https://rebassjs.org/
+
