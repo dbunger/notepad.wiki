@@ -6,7 +6,7 @@
 ```
 $hash=@{"hell"=0; "worl"="d"}
 $hash["hell"]
-$out | Format-Table Name, @{Expression="Value"; FormatString="n0"}
+$out.GetEnumerator() | sort -Property Name | Format-Table Name, @{Expression="Value"; FormatString="n0"}
 ```
 
 # Check and Reconnect Wifi
