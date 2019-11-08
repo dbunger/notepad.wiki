@@ -3,12 +3,14 @@
 
 ```
 $YEAR=2014
+$LOCAL_SOURCE_DIR=D:\Daniel\MirrorTo1u1
+$REMOTE_TARGET_DIR=Y:
 ```
 
 ## Fetch filelists
 
 ```
-gci -Path "D:\Daniel\MirrorTo1u1\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -File |
+gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -File |
   Resolve-Path | %{
     $_ -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\",""
   } |
@@ -19,7 +21,7 @@ gci -Path "D:\Daniel\MirrorTo1u1\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -File |
 ## Same for remote 1u1
 
 ```
-gci -Path "Y:\Fotos_${YEAR}_1u1" -Recurse -File |
+gci -Path "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1" -Recurse -File |
 Resolve-Path | %{
   $_ -replace ".*Fotos_${YEAR}_1u1\\",""
   } |
@@ -37,8 +39,8 @@ Out-File Fotos_${YEAR}_1u1.files
 
 ```
 $i=0;
-gc C:\Users\gewin\Fotos_${YEAR}_1u1.upload | %{
-  cp -Verbose "$_" "Y:\Fotos_${YEAR}_1u1\$_"
+gc Fotos_${YEAR}_1u1.upload | %{
+  cp -Verbose "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
   $i=(($i+1))
   echo $i
 }
@@ -47,7 +49,7 @@ gc C:\Users\gewin\Fotos_${YEAR}_1u1.upload | %{
 ## Checksum local
 
 ```
-gci -Recurse -File -Path "D:\Daniel\MirrorTo1u1\Fotos_${YEAR}_1u1_on_Aspire\" | 
+gci -Recurse -File -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\" | 
 Get-FileHash | 
 %{
   $_.Hash + " " + ($_.Path -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\","")
@@ -59,13 +61,13 @@ Out-File -Append Fotos_${YEAR}_1u1_on_Aspire.sha256
 ## Checksum remote
 
 ```
-gci -Recurse -File -Path "Y:\Fotos_${YEAR}_1u1\" | 
+gci -Recurse -File -Path "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\" | 
 Get-FileHash | 
 %{
   $_.Hash + " " + ($_.Path -replace ".*Fotos_${YEAR}_1u1\\","")
  } |
 Sort-Object | 
-Out-File -Append C:\Users\gewin\Fotos_${YEAR}_1u1.sha256
+Out-File -Append Fotos_${YEAR}_1u1.sha256
 ```
 
 ## Find delta
