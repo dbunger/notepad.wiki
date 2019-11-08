@@ -1,6 +1,23 @@
 
 # Powershell snippets
 
+# Check and Reconnect Wifi
+
+```
+while ($true) {
+  if (Test-Connection -Count 4 -Quiet -Delay 3 www.heise.de) 
+    { echo Yay }
+  else {
+    echo Noooooooooooooooooooooooooooooooooo
+    Get-Date | Out-File -Append Reconnect_fritzbox.log
+    netsh wlan disconnect; sleep 3;
+    netsh wlan connect name=freiesWlanPark28;
+  }
+  Get-Date
+  sleep 3
+}
+```
+
 ## where
 
 ```
