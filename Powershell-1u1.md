@@ -93,3 +93,18 @@ $i=0; gc Fotos_2014_1u1_on_Aspire.files | %{
   $i
 }
 ```
+
+### Check max 3k files per folder
+
+```
+gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -Directory |
+  Resolve-Path | %{
+    $_ -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\",""
+  } |
+  sort | %{
+    $c=(gci -Depth 1 -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" -File | measure).count
+    if ($c -gt 2999) {
+      echo ">>Alaaaarm: 1u1 max 3K Files pro Ordner: "$_" ("$c")<<<<"
+    }
+  }
+```
