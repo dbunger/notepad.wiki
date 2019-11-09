@@ -76,7 +76,7 @@ Out-File -Append Fotos_${YEAR}_1u1.sha256
 (compare (gc Fotos_${YEAR}_1u1_on_Aspire.sha256) (gc Fotos_${YEAR}_1u1.sha256)).InputObject -replace ".* ",""
 ```
 
-### Checksum file by file
+## Checksum file by file
 
 ```
 $i=0; gc Fotos_2014_1u1_on_Aspire.files | %{
@@ -94,7 +94,7 @@ $i=0; gc Fotos_2014_1u1_on_Aspire.files | %{
 }
 ```
 
-### Check max 3k files per folder
+## Check max 3k files per folder
 
 ```
 gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -Directory |
