@@ -2,9 +2,9 @@
 # Upload+Check Foto backup on 1und1
 
 ```
-$YEAR=2014
-$LOCAL_SOURCE_DIR=D:\Daniel\MirrorTo1u1
-$REMOTE_TARGET_DIR=Y:
+$YEAR="2014"
+$LOCAL_SOURCE_DIR="D:\Daniel\MirrorTo1u1"
+$REMOTE_TARGET_DIR="Y:"
 ```
 
 ## Fetch filelists
