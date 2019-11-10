@@ -40,6 +40,7 @@ Out-File Fotos_${YEAR}_1u1.files
 ```
 $i=0;
 gc Fotos_${YEAR}_1u1.upload | %{
+  Get-Date
   cp -Verbose "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
   $i=(($i+1))
   echo $i
