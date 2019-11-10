@@ -4,8 +4,8 @@
 
 ### Referenzen
 
-* (https://www.allianzdirect.de/kfz-versicherung/zahlt-die-versicherung/allwetterreifen/)[https://www.allianzdirect.de/kfz-versicherung/zahlt-die-versicherung/allwetterreifen/]
-* (https://www.allianz.de/auto/kfz-versicherung/zahlt-versicherung-bei-allwetterreifen/)[https://www.allianz.de/auto/kfz-versicherung/zahlt-versicherung-bei-allwetterreifen/]
+* [https://www.allianzdirect.de/kfz-versicherung/zahlt-die-versicherung/allwetterreifen/](https://www.allianzdirect.de/kfz-versicherung/zahlt-die-versicherung/allwetterreifen/)
+* [https://www.allianz.de/auto/kfz-versicherung/zahlt-versicherung-bei-allwetterreifen/](https://www.allianz.de/auto/kfz-versicherung/zahlt-versicherung-bei-allwetterreifen/)
 
 ### Ich brauche
 
