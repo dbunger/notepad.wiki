@@ -38,8 +38,7 @@ Out-File Fotos_${YEAR}_1u1.files
 ## Copy
 
 ```
-$i=0;
-gc Fotos_${YEAR}_1u1.upload | %{
+$i=0; gc Fotos_${YEAR}_1u1.upload | %{
   Get-Date
   cp -Verbose "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
   $i=(($i+1))
@@ -80,15 +79,15 @@ Out-File -Append Fotos_${YEAR}_1u1.sha256
 ## Checksum file by file
 
 ```
-$i=0; gc Fotos_2014_1u1_on_Aspire.files | %{
+$i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
   Get-Date
   $_
-  $SOURCE_HASH=(Get-FileHash "D:\Daniel\MirrorTo1u1\Fotos_2014_1u1_on_Aspire\$_").Hash
-  $TARGET_HASH=(Get-FileHash "Y:\Fotos_2014_1u1\$_").Hash
+  $SOURCE_HASH=(Get-FileHash "D:\Daniel\MirrorTo1u1\Fotos_${YEAR}_1u1_on_Aspire\$_").Hash
+  $TARGET_HASH=(Get-FileHash "Y:\Fotos_${YEAR}_1u1\$_").Hash
   $SOURCE_HASH
   $TARGET_HASH
   if ($SOURCE_HASH -ne $TARGET_HASH) {
-    $_ | Out-File Fotos_2014_1u1.checksumerror
+    $_ | Out-File Fotos_${YEAR}_1u1.checksumerror
   }
   $i=$i+1
   $i
