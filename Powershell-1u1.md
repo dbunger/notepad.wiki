@@ -94,6 +94,21 @@ $i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
 }
 ```
 
+## Re-copy checksumerrors
+
+```
+mv Fotos_${YEAR}_1u1.checksumerror Fotos_${YEAR}_1u1.upload
+```
+
+```
+$i=0; gc Fotos_${YEAR}_1u1.upload | %{
+  Get-Date
+  rm -Verbose "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
+  $i=(($i+1))
+  echo $i
+}
+```
+
 ## Check max 3k files per folder
 
 ```
