@@ -7,6 +7,71 @@ $LOCAL_SOURCE_DIR="D:\Daniel\MirrorTo1u1"
 $REMOTE_TARGET_DIR="Y:"
 ```
 
+## Mirror already uploaded remote
+
+### Fetch remote directories
+```
+gci -Path "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1" -Recurse -Directory | 
+    Resolve-Path | %{
+    $_ -replace ".*Fotos_${YEAR}_1u1\\",""
+  } | 
+  Sort-Object | 
+  Out-File Fotos_${YEAR}_1u1.directories
+```
+
+### mirror them to local
+```
+gc Fotos_${YEAR}_1u1.directories | %{
+  New-Item -Verbose -Type Directory "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_"
+}
+```
+
+### Fetch small remote files including security keys
+```
+gci -Path "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1" -Recurse -File | 
+    where Length -lt 1mb | 
+    Resolve-Path | %{
+    $_ -replace ".*Fotos_${YEAR}_1u1\\",""
+  } | 
+  Sort-Object | 
+  Out-File Fotos_${YEAR}_1u1.files.below1mb
+```
+
+* Mount locally and copy all files
+* Unmount
+
+### Check max 3k files per folder
+
+```
+gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -Directory |
+  Resolve-Path | %{
+    $_ -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\",""
+  } |
+  sort | %{
+    $c=(gci -Depth 1 -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" -File | measure).count
+    if ($c -gt 2999) {
+      echo ">>Alaaaarm: 1u1 max 3K Files pro Ordner: "$_" ("$c")<<<<"
+    }
+  }
+```
+
+### Fetch local directories including possible new ones
+```
+gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" -Recurse -Directory |
+  Resolve-Path | %{
+    $_ -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\",""
+  } |
+  Sort-Object |
+  Out-File -Append Fotos_${YEAR}_1u1_on_Aspire.directories
+```
+  
+### create possible new directories remote
+```
+gc Fotos_${YEAR}_1u1_on_Aspire.directories | %{
+  New-Item -Verbose -Type Directory "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
+}
+```
+
 ## Fetch filelists
 
 ```
@@ -32,51 +97,21 @@ Out-File Fotos_${YEAR}_1u1.files
 ## Find the diff
 
 ```
-(compare (gc Fotos_${YEAR}_1u1_on_Aspire.files) (gc Fotos_${YEAR}_1u1.files) | ?{$_.SideIndicator -eq '<='}).InputObject | Out-File Fotos_${YEAR}_1u1.upload
+(compare (gc Fotos_${YEAR}_1u1_on_Aspire.files) (gc Fotos_${YEAR}_1u1.files)).InputObject | Out-File Fotos_${YEAR}_1u1.diff
 ```
 
-## Copy
+## Paranoic delete all files on remote which are not on local
 
 ```
-$i=0; gc Fotos_${YEAR}_1u1.upload | %{
+$i=0; gc Fotos_${YEAR}_1u1.diff| %{
   Get-Date
-  cp -Verbose "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
+  rm -Verbose "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
   $i=(($i+1))
   echo $i
 }
 ```
 
-## Checksum local
-
-```
-gci -Recurse -File -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\" | 
-Get-FileHash | 
-%{
-  $_.Hash + " " + ($_.Path -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\","")
-  } | 
-Sort-Object | 
-Out-File -Append Fotos_${YEAR}_1u1_on_Aspire.sha256
-```
-
-## Checksum remote
-
-```
-gci -Recurse -File -Path "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\" | 
-Get-FileHash | 
-%{
-  $_.Hash + " " + ($_.Path -replace ".*Fotos_${YEAR}_1u1\\","")
- } |
-Sort-Object | 
-Out-File -Append Fotos_${YEAR}_1u1.sha256
-```
-
-## Find delta
-
-```
-(compare (gc Fotos_${YEAR}_1u1_on_Aspire.sha256) (gc Fotos_${YEAR}_1u1.sha256)).InputObject -replace ".* ",""
-```
-
-## Checksum file by file
+## Verify checksum for all local files
 
 ```
 $i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
@@ -87,19 +122,56 @@ $i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
   $SOURCE_HASH
   $TARGET_HASH
   if ($SOURCE_HASH -ne $TARGET_HASH) {
-    $_ | Out-File Fotos_${YEAR}_1u1.checksumerror
+    $_ | Out-File -Append Fotos_${YEAR}_1u1.checksumerror
   }
   $i=$i+1
   $i
 }
 ```
 
-## Re-copy checksumerrors
-
+## Prepare for iteration
 ```
 mv Fotos_${YEAR}_1u1.checksumerror Fotos_${YEAR}_1u1.upload
 ```
 
+## Iterate Copy-Check-Repeat
+
+### Copy
+```
+$i=0; gc Fotos_${YEAR}_1u1.upload | %{
+  Get-Date
+  cp -Verbose "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
+  $i=(($i+1))
+  echo $i
+}
+```
+
+### Verify
+
+```
+$i=0; gc Fotos_${YEAR}_1u1.upload | %{
+  Get-Date
+  $_
+  $SOURCE_HASH=(Get-FileHash "D:\Daniel\MirrorTo1u1\Fotos_${YEAR}_1u1_on_Aspire\$_").Hash
+  $TARGET_HASH=(Get-FileHash "Y:\Fotos_${YEAR}_1u1\$_").Hash
+  $SOURCE_HASH
+  $TARGET_HASH
+  if ($SOURCE_HASH -ne $TARGET_HASH) {
+    $_ | Out-File -Append Fotos_${YEAR}_1u1.checksumerror
+  }
+  $i=$i+1
+  $i
+}
+```
+
+### Prepare next iteration
+
+```
+rm Fotos_${YEAR}_1u1.upload
+mv Fotos_${YEAR}_1u1.checksumerror Fotos_${YEAR}_1u1.upload
+```
+
+Delete paranoic any "partial" uploaded files to not have conflicts with a second upload/try.
 ```
 $i=0; gc Fotos_${YEAR}_1u1.upload | %{
   Get-Date
@@ -107,19 +179,4 @@ $i=0; gc Fotos_${YEAR}_1u1.upload | %{
   $i=(($i+1))
   echo $i
 }
-```
-
-## Check max 3k files per folder
-
-```
-gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -Directory |
-  Resolve-Path | %{
-    $_ -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\",""
-  } |
-  sort | %{
-    $c=(gci -Depth 1 -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" -File | measure).count
-    if ($c -gt 2999) {
-      echo ">>Alaaaarm: 1u1 max 3K Files pro Ordner: "$_" ("$c")<<<<"
-    }
-  }
 ```
