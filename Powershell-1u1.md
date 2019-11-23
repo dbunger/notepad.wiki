@@ -140,7 +140,11 @@ mv Fotos_${YEAR}_1u1.checksumerror Fotos_${YEAR}_1u1.upload
 ```
 $i=0; gc Fotos_${YEAR}_1u1.upload | %{
   Get-Date
+  (gi "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_").Length
   cp -Verbose "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
+  if ( -not $? ) {
+    echo $_ | Out-File -Append Fotos_${YEAR}_1u1.uploaderror
+  }
   $i=(($i+1))
   echo $i
 }
