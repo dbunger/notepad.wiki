@@ -36,7 +36,17 @@ gci -Path "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1" -Recurse -File |
   Sort-Object | 
   Out-File Fotos_${YEAR}_1u1.files.below1mb
 ```
-
+```
+$i=0; gc Fotos_${YEAR}_1u1.files.below1mb | %{
+  Get-Date
+  cp -Verbose "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_" "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_"
+  if ( -not $? ) {
+    echo $_ | Out-File -Append Fotos_${YEAR}_1u1.downloaderror
+  }
+  $i=(($i+1))
+  echo $i
+}
+```
 * Mount locally and copy all files
 * Unmount
 
