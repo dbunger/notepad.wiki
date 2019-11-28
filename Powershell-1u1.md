@@ -128,8 +128,8 @@ $i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
   Get-Date
   $_
   $SOURCE_HASH=(Get-FileHash "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_").Hash
-  $TARGET_HASH=(Get-FileHash "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_").Hash
   $SOURCE_HASH
+  $TARGET_HASH=(Get-FileHash "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_").Hash
   $TARGET_HASH
   if ($SOURCE_HASH -ne $TARGET_HASH) {
     $_ | Out-File -Append Fotos_${YEAR}_1u1.checksumerror
@@ -167,8 +167,8 @@ $i=0; gc Fotos_${YEAR}_1u1.upload | %{
   Get-Date
   $_
   $SOURCE_HASH=(Get-FileHash "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_").Hash
-  $TARGET_HASH=(Get-FileHash "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_").Hash
   $SOURCE_HASH
+  $TARGET_HASH=(Get-FileHash "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_").Hash
   $TARGET_HASH
   if ($SOURCE_HASH -ne $TARGET_HASH) {
     $_ | Out-File -Append Fotos_${YEAR}_1u1.checksumerror
