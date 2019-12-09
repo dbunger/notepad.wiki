@@ -6,3 +6,8 @@
 ## Android
 
 https://f-droid.org/packages/org.schabi.newpipe/
+
+## Reference
+
+* https://www.kuketz-blog.de/youtube-datenschutzfreundlicher-videokonsum/
+* https://digitalcourage.de/blog/2019/selbstverteidigung-fuer-eilige
