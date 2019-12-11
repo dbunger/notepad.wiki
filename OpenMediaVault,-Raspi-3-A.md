@@ -35,3 +35,27 @@ network={
 https://raspberrypi.stackexchange.com/questions/10251/prepare-sd-card-for-wifi-on-headless-pi
 https://www.raspberrypi.org/blog/another-update-raspbian/
 https://howchoo.com/g/ndy1zte2yjn/how-to-set-up-wifi-on-your-raspberry-pi-without-ethernet
+
+## Enable ssh
+
+Put an empty file on the /boot partition.
+
+## SSH
+
+```
+ssh pi@raspberrypi
+passwd
+sudo adduser pi ssh
+```
+
+## Install OMV
+
+```
+wget -O - https://github.com/OpenMediaVault-Plugin-Developers/installScript/raw/master/install | sudo bash
+sudo reboot
+```
+
+## OMV gui
+
+http://raspberrypi/
+
