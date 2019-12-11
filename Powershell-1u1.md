@@ -181,8 +181,8 @@ $i=0; gc Fotos_${YEAR}_1u1.upload | %{
 ### Prepare next iteration
 
 ```
+rm Fotos_${YEAR}_1u1.upload*
 mv Fotos_${YEAR}_1u1.checksumerror Fotos_${YEAR}_1u1.upload
-rm Fotos_${YEAR}_1u1.upload
 ```
 
 Delete paranoic any "partial" uploaded files to not have conflicts with a second upload/try.
