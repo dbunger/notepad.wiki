@@ -59,3 +59,8 @@ sudo reboot
 
 http://raspberrypi/
 
+## Add exfat
+
+```
+sudo apt-get install exfat-fuse
+```
