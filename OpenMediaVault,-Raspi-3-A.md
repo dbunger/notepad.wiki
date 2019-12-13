@@ -8,7 +8,7 @@ https://github.com/OpenMediaVault-Plugin-Developers/docs/blob/master/Adden-B-Ins
 
 ## Connect to Wifi
 
-Unsecure network
+Unsecure network => /boot/wpa_supplicant.conf (will be copied to /etc next boot time and disappears from /boot, don't wonder ...)
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
