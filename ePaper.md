@@ -2,3 +2,4 @@
 * [Naturstrom](https://www.energiezukunft.eu/magazin)
 * [ADFC](https://login.adfc.de/adfc-magazin-radwelt/radwelt-ausgaben/uebersichtsseite)
 * [Ortsblatt](https://www.fredersdorf-vogelsdorf.de/seite/229881/orts-und-amtsblatt.html)
+* [Umweltbank](https://www.umweltbank.de/aktuelles/kundenmagazin)
