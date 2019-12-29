@@ -22,3 +22,9 @@ See [docu](https://ffmpeg.org/ffmpeg.html#Options)
 ```
 ffmpeg -ss 00:00:00 -i <file> -t <duration> -c copy teil1.ts
 ```
+
+## Join parts
+
+```
+ffmpeg -i 'concat:teil1.ts|teil2.ts' -c copy out.ts
+```
