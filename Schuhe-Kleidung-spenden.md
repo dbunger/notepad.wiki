@@ -4,7 +4,7 @@
 * 03341 3062153
 * Schuhe, Kleidung, Plüschtiere
 * tgl. 7-12
-* [https://www.drk.de/hilfe-in-deutschland/existenzsichernde-hilfe/kleiderkammern/]
+* https://www.drk.de/hilfe-in-deutschland/existenzsichernde-hilfe/kleiderkammern/
 * keine Tablets/Smartphones
 
 ## Per Post
