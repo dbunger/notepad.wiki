@@ -7,6 +7,12 @@
 * https://www.drk.de/hilfe-in-deutschland/existenzsichernde-hilfe/kleiderkammern/
 * keine Tablets/Smartphones
 
+## Kleiderkammer Marzahn
+* https://www.drk-berlin-nordost.de/spenden/spenden-sie-kleidung/kleiderspende.html
+* Container vor der Tür, 24/7 einwerfen
+* Sella-Hasse-Str. 19/21, 12687 Berlin
+* Tel: 030 / 992 73 97-0
+
 ## Per Post
 * https://www.shuuz.de/ , 12kg=4,64€, keine Kleidung
 * https://www.kleiderstiftung.de/kleiderspenden-im-paket/
