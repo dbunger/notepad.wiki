@@ -3,7 +3,7 @@
 * Prötzeler Chaussee 4a
 * 03341 3062153
 * Schuhe, Kleidung, Plüschtiere
-* tgl. 7-12, Di+o auch nachmittags bis 17 Uhr
+* tgl. 7-12, Di+Do auch nachmittags bis 17 Uhr
 * https://www.drk.de/hilfe-in-deutschland/existenzsichernde-hilfe/kleiderkammern/
 * keine Tablets/Smartphones
 
