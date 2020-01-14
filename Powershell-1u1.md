@@ -67,7 +67,7 @@ gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -Directory 
 
 ### Fetch local directories including possible new ones
 ```
-gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" -Recurse -Directory |
+gci -Path "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire" -Recurse -Directory |
   Resolve-Path | %{
     $_ -replace ".*Fotos_${YEAR}_1u1_on_Aspire\\",""
   } |
