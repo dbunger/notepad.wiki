@@ -11,6 +11,8 @@ See [here](https://blogs.technet.microsoft.com/netro/2012/01/21/upload-of-large-
 
 -----------------------------------
 
+(Update, 2020-01-15)
+
 After upgrading to 1909, it stopped working. The 30m timeout was effective again. In the registry I found 2 new keys set to 1800s. After changing them to 86400, it works as before ...
 
 * CreateRequestTimeoutInSeconds
