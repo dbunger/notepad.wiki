@@ -37,14 +37,15 @@ gci -Path "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1" -Recurse -File |
   Out-File Fotos_${YEAR}_1u1.files.below1mb
 ```
 ```
-$i=0; gc Fotos_${YEAR}_1u1.files.below1mb | %{
+$COUNTALL=(gc "Fotos_${YEAR}_1u1.files.below1mb"|measure).Count; $i=0; gc Fotos_${YEAR}_1u1.files.below1mb | %{
   Get-Date
   cp -Verbose "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_" "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_"
   if ( -not $? ) {
     echo $_ | Out-File -Append Fotos_${YEAR}_1u1.downloaderror
   }
-  $i=(($i+1))
-  echo $i
+  $i=$i+1
+  Write-Progress -Activity "Download encrypted files below 1mb" -Status "$i of $COUNTALL completed" -PercentComplete ($i*100/$COUNTALL);
+  $i
 }
 ```
 * Mount locally and copy all files
@@ -113,18 +114,19 @@ Out-File Fotos_${YEAR}_1u1.files
 ## Paranoic delete all files on remote which are not on local
 
 ```
-$i=0; gc Fotos_${YEAR}_1u1.diff| %{
+$COUNTALL=(gc "Fotos_${YEAR}_1u1.diff"|measure).Count; $i=0; gc Fotos_${YEAR}_1u1.diff| %{
   Get-Date
   rm -Verbose "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
-  $i=(($i+1))
-  echo $i
+  $i=$i+1
+  Write-Progress -Activity "Delete diff files" -Status "$i of $COUNTALL completed" -PercentComplete ($i*100/$COUNTALL);
+  $i
 }
 ```
 
 ## Verify checksum for all local files
 
 ```
-$i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
+$COUNTALL=(gc "Fotos_${YEAR}_1u1_on_Aspire.files"|measure).Count; $i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
   Get-Date
   $_
   $SOURCE_HASH=(Get-FileHash "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_").Hash
@@ -135,6 +137,7 @@ $i=0; gc Fotos_${YEAR}_1u1_on_Aspire.files | %{
     $_ | Out-File -Append Fotos_${YEAR}_1u1.checksumerror
   }
   $i=$i+1
+  Write-Progress -Activity "Verify checksums" -Status "$i of $COUNTALL completed" -PercentComplete ($i*100/$COUNTALL);
   $i
 }
 ```
@@ -148,22 +151,23 @@ mv Fotos_${YEAR}_1u1.checksumerror Fotos_${YEAR}_1u1.upload
 
 ### Copy
 ```
-$i=0; gc Fotos_${YEAR}_1u1.upload | %{
+$COUNTALL=(gc "Fotos_${YEAR}_1u1.upload"|measure).Count; $i=0; gc Fotos_${YEAR}_1u1.upload | %{
   Get-Date
   (gi "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_").Length
   cp -Verbose "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_" "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
   if ( -not $? ) {
     echo $_ | Out-File -Append Fotos_${YEAR}_1u1.uploaderror
   }
-  $i=(($i+1))
-  echo $i
+  $i=$i+1
+  Write-Progress -Activity "Upload files" -Status "$i of $COUNTALL completed" -PercentComplete ($i*100/$COUNTALL);
+  $i
 }
 ```
 
 ### Verify
 
 ```
-$i=0; gc Fotos_${YEAR}_1u1.upload | %{
+$COUNTALL=(gc "Fotos_${YEAR}_1u1.upload"|measure).Count; $i=0; gc Fotos_${YEAR}_1u1.upload | %{
   Get-Date
   $_
   $SOURCE_HASH=(Get-FileHash "${LOCAL_SOURCE_DIR}\Fotos_${YEAR}_1u1_on_Aspire\$_").Hash
@@ -174,23 +178,26 @@ $i=0; gc Fotos_${YEAR}_1u1.upload | %{
     $_ | Out-File -Append Fotos_${YEAR}_1u1.checksumerror
   }
   $i=$i+1
+  Write-Progress -Activity "Verify checksums" -Status "$i of $COUNTALL completed" -PercentComplete ($i*100/$COUNTALL);
   $i
 }
 ```
 
 ### Prepare next iteration
 
+Delete paranoic any "partial" uploaded files to not have conflicts with a second upload/try.
+```
+$COUNTALL=(gc "Fotos_${YEAR}_1u1.checksumerror"|measure).Count; $i=0; gc Fotos_${YEAR}_1u1.checksumerror | %{
+  Get-Date
+  rm -Verbose "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
+  $i=$i+1
+  Write-Progress -Activity "Delete all files with checksum errors" -Status "$i of $COUNTALL completed" -PercentComplete ($i*100/$COUNTALL);
+  $i
+}
+```
+Cycle files...
 ```
 rm Fotos_${YEAR}_1u1.upload*
 mv Fotos_${YEAR}_1u1.checksumerror Fotos_${YEAR}_1u1.upload
 ```
 
-Delete paranoic any "partial" uploaded files to not have conflicts with a second upload/try.
-```
-$i=0; gc Fotos_${YEAR}_1u1.upload | %{
-  Get-Date
-  rm -Verbose "${REMOTE_TARGET_DIR}\Fotos_${YEAR}_1u1\$_"
-  $i=(($i+1))
-  echo $i
-}
-```
