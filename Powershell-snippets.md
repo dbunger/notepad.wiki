@@ -1,6 +1,12 @@
 
 # Powershell snippets
 
+# Command History
+
+```
+cat (Get-PSReadlineOption).HistorySavePath | select -Last 200
+```
+
 # Hash
 
 ```
