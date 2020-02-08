@@ -20,13 +20,14 @@ Flossbach von Storch
 iShares
 * habe ich gereits, iShares Core DAX® UCITS ETF (DE), 0,16%, 3*
 ** https://wertpapiere.ing.de/Investieren/Fonds/DE0005933931
-* iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc), 0,30%, 5*
+* iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc), 0,30%, 5*, 43%/3J
 ** https://wertpapiere.ing.de/Investieren/Fonds/IE00B8FHGS14
 * iShares Edge MSCI Europe Minimum Volatility UCITS ETF EUR (Acc), 0,25%, 5*
 ** https://wertpapiere.ing.de/Investieren/Fonds/IE00B86MWN23
 * iShares Core MSCI Europe UCITS ETF EUR (Acc), https://wertpapiere.ing.de/Investieren/Fonds/IE00B4K48X80, nur 0,12% !!!, aber auch nur 27%/3J, 2% unter MSCI Europe!!! Und 7% schlechter als MinVola, da lohnen sich die 0,13% mehr Gebühr ...
 * Vergleich Momentum Factor
 ** iShares Edge MSCI Europe Momentum Factor UCITS ETF EUR (Acc), https://wertpapiere.ing.de/Investieren/Fonds/IE00BQN1K786, auch 0,25%, 35%/3J vs 34% MinVola
+** iShares Edge MSCI World Momentum Factor UCITS ETF USD (Acc), https://wertpapiere.ing.de/Investieren/Fonds/IE00BP3QZ825, 0,30%, 65%/3J !!!, 5*
 
 Vergleich Amundi
 * Amundi MSCI Emerging Markets UCITS ETF EUR (A), 3*, 0,20%, 24%/3J, Blackrock etwas günstiger und besser ...
