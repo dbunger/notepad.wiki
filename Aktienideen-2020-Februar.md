@@ -57,5 +57,5 @@ Wenig Kosten, gute Performance
 * (+++) iShares Edge MSCI World Momentum Factor UCITS ETF USD (Acc), https://wertpapiere.ing.de/Investieren/Fonds/IE00BP3QZ825, 5*, 0,30%, 65%/3J
 
 Infrastruktur Europa?
-* iShares Global Infrastructure UCITS ETF USD (Dist) Share Class, nicht nur Europa ..., https://wertpapiere.ing.de/Investieren/Fonds/IE00B1FZS467, 4*, 0,65%, 42%/3J, FTSE/Macquarie Global Infrastructure 100
+* (+++) iShares Global Infrastructure UCITS ETF USD (Dist) Share Class, nicht nur Europa ..., https://wertpapiere.ing.de/Investieren/Fonds/IE00B1FZS467, 4*, 0,65%, 42%/3J, FTSE/Macquarie Global Infrastructure 100
 * Xtrackers S&P Global Infrastructure Swap UCITS ETF 1C, weniger gut als iShares ..., https://wertpapiere.ing.de/Investieren/Fonds/LU0322253229, 3*, 0,60%, 34%/3J, S&P Global Infrastructure Index (75 Unternehmen)
