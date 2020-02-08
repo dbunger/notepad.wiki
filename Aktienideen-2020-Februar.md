@@ -48,9 +48,11 @@ Emerging Markets?
 * 30% China, auch Samsung drin ...
 
 Gesundheit?
-* AMUNDI ETF MSCI EUROPE HEALTHCARE, https://wertpapiere.ing.de/Investieren/Fonds/FR0010688192, Quellensteuer FR!!! :-(, 0,25%, 42%/3J
 * (+++) Invesco Health Care S&P US Select Sector UCITS ETF, https://wertpapiere.ing.de/Investieren/Fonds/IE00B3WMTH43, 5*, 0,14%, 52%/3J
 * Xtrackers Stoxx Europe 600 Health Care Swap UCITS ETF 1C, https://wertpapiere.ing.de/Investieren/Fonds/LU0292103222, 3*, 0,30%, 43%/3J
+* ComStage STOXX ® Europe 600 Health Care NR UCITS ETF, https://wertpapiere.ing.de/Investieren/Fonds/LU0378435985, 3*, 0,25%, 43%/3J
+* Fidelity Funds - Global Health Care Fund Y-ACC-Euro, https://wertpapiere.ing.de/Investieren/Fonds/LU0346388969, 1,07%, 53%/3J, 4*
+* AMUNDI ETF MSCI EUROPE HEALTHCARE, https://wertpapiere.ing.de/Investieren/Fonds/FR0010688192, Quellensteuer FR!!! :-(, 0,25%, 42%/3J
 
 Wenig Kosten, gute Performance
 * (+++) Deka STOXX® Europe Strong Growth 20 UCITS ETF, https://wertpapiere.ing.de/Investieren/Fonds/DE000ETFL037, 5*, 0,65%, 76%/3J !!!
