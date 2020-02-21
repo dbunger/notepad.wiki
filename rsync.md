@@ -10,3 +10,5 @@ rsync -rvnc 1/* 2
 
 Equivalent to ```Robocopy /MIR``` => ```rsync -r --delete```
 Robocopy source is a (parent) directory, but a "item list" in rsync. Therefor ```Robocopy 1 2``` is ```rsync 1/* 2``` in rsync.
+
+* -t, --times                 preserve modification times
