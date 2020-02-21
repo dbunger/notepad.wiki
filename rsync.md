@@ -1,5 +1,5 @@
 ```
-rsync -rvnc 1/* 2
+rsync -rvptnc 1/* 2
 ```
 * -r, --recursive             recurse into directories
 * --list-only             list the files instead of copying them
