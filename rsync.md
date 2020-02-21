@@ -1,5 +1,5 @@
 ```
-rsync -rvnc 1 2
+rsync -rvnc 1/* 2
 ```
 * -r, --recursive             recurse into directories
 * --list-only             list the files instead of copying them
@@ -9,3 +9,4 @@ rsync -rvnc 1 2
 * --delete                delete extraneous files from destination dirs
 
 Equivalent to ```Robocopy /MIR``` => ```rsync -r --delete```
+Robocopy source is a (parent) directory, but a "item list" in rsync. Therefor ```Robocopy 1 2``` is ```rsync 1/* 2``` in rsync.
