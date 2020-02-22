@@ -20,4 +20,5 @@ Robocopy source is a (parent) directory, but a "item list" in rsync. Therefor ``
 * -p, --perms                 preserve permissions
 * --info=all2                 or 'progress,flist0,...'
 * --stats       
-* --log-file=/tmp/rlog              
+* --log-file=/tmp/rlog
+* --bwlimit                   limit bandwidth, --bwlimit=0 unlimited, --bwlimit=1.5m 1.5MByte
