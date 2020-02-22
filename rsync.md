@@ -1,6 +1,10 @@
 ```
-rsync -rvptnc 1/* 2
+rsync -anc --stats 1/* 2
+rsync -ac --progress 1/* 2
+rsync -ac --info=all2 1/* 2
+rsync -ac --progress --stats --delete 1/* 2
 ```
+* -a                      equals -rlptgoD (recursive,links,perms,modtimes,group,owner,devices+specials)
 * -r, --recursive             recurse into directories
 * --list-only             list the files instead of copying them
 * --progress 
@@ -13,3 +17,5 @@ Robocopy source is a (parent) directory, but a "item list" in rsync. Therefor ``
 
 * -t, --times                 preserve modification times
 * -p, --perms                 preserve permissions
+* --info=all2                 or 'progress,flist0,...'
+* --stats                     
