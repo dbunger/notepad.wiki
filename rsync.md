@@ -1,3 +1,11 @@
+
+Option 'a' includes 'lDp' which doesn't work for 1u1 Onlinespeicher.
+
+```
+rsync -rvtgocn 1/* 2
+rsync -rvtgocn --delete --progress --stats 1/* 2
+```
+###
 ```
 rsync -anc --stats 1/* 2
 rsync -ac --progress 1/* 2
