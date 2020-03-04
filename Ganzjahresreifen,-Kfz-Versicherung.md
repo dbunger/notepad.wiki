@@ -9,5 +9,5 @@
 
 ### Ich brauche
 
-* 185/60R15
+* 185/60R15 (88)H
 * [Goodyear Ganzjahresreifen Vector 4Seasons Gen-2](https://www.goodyear.eu/de_de/consumer/tires/vector_4seasons_gen-2.VEC4SEASG2.html), [idealo](https://www.idealo.de/preisvergleich/ProductCategory/7735F396609-396680-396690-2417798.html)
