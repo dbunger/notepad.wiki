@@ -3,6 +3,7 @@ Offline
 
 Online
 * [QR Code Generator](https://www.the-qrcode-generator.com/)
+* http://goqr.me/de/
 
 Reader
 * [QR Scanner for Android](https://secuso.org/pfa)
