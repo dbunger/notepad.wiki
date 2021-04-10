@@ -28,3 +28,27 @@ ffmpeg -ss 00:00:00 -i <file> -t <duration> -c copy teil1.ts
 ```
 ffmpeg -i 'concat:teil1.ts|teil2.ts' -c copy out.ts
 ```
+
+## Remove black bars
+
+```
+ffmpeg -ss 90 -i .\Asterix_bei_den_Briten.mp4 -vframes 10 -vf cropdetect -f null -
+
+[Parsed_cropdetect_0 @ 000001d36df5ef00] x1:10 x2:712 y1:46 y2:527 w:688 h:480 x:18 y:48 pts:4608 t:0.360000 crop=688:480:18:48
+
+crop=688:480:18:48
+```
+
+Check it ...
+
+```
+ffplay -vf crop=688:480:18:48 .\Asterix_bei_den_Briten.mp4
+```
+
+Do it again ...
+
+```
+ffmpeg -i "Asterix in Amerika.ts" -vf crop=688:480:18:48 -acodec copy "Asterix in Amerika.mp4"
+```
+
+You must re-encode video. It does not work with just stream copy ... :-(
