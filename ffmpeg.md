@@ -52,3 +52,5 @@ ffmpeg -i "Asterix in Amerika.ts" -vf crop=688:480:18:48 -acodec copy "Asterix i
 ```
 
 You must re-encode video. It does not work with just stream copy ... :-(
+
+Thanks to https://superuser.com/questions/810471/remove-mp4-video-top-and-bottom-black-bars-using-ffmpeg ...
