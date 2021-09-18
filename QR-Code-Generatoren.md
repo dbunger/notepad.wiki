@@ -1,5 +1,6 @@
 Offline
 * [Portable QR-Code Generator](https://sites.google.com/site/qrcodeforwn/)
+* [NirSoft SimpleCodeGenerator](https://www.nirsoft.net/utils/qr_code_generator.html)
 
 Online
 * [QR Code Generator](https://www.the-qrcode-generator.com/)
